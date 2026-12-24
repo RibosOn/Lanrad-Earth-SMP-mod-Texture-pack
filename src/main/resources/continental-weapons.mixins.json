@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "com.earthsmp.continental.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"LivingEntityMixin",
+		"MaceItemMixin",
+		"ItemStackUseMixin",
+		"PlayerAttackMixin",
+		"DrownedTargetMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

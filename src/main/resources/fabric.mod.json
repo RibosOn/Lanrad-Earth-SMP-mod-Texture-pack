@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "continental-weapons",
+	"version": "${version}",
+	"name": "Continental Weapons & Armor",
+	"description": "Server-side mod adding 7 continental weapons and 4 secret Continental armor pieces.",
+	"authors": [
+		"Earth SMP"
+	],
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"com.earthsmp.continental.ContinentalMod"
+		]
+	},
+	"mixins": [
+		"continental-weapons.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
