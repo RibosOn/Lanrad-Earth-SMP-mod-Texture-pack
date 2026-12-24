@@ -17,6 +17,13 @@
           "type": "minecraft:model",
           "model": "continental:item/jungle_sword"
         }
+      },
+      {
+        "when": "double_dagger",
+        "model": {
+          "type": "minecraft:model",
+          "model": "continental:item/double_dagger"
+        }
       }
     ],
     "fallback": {
