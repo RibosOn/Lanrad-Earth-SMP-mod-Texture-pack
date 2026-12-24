@@ -10,6 +10,13 @@
           "type": "minecraft:model",
           "model": "continental:item/death_scythe"
         }
+      },
+      {
+        "when": "jungle_sword",
+        "model": {
+          "type": "minecraft:model",
+          "model": "continental:item/jungle_sword"
+        }
       }
     ],
     "fallback": {
