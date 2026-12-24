@@ -31,9 +31,14 @@ All pieces grant **Netherite armor & toughness values** and **`+2` Knockback Res
 | `continental_leggings` | Continental Leggings | Netherite Leggings | 5000 | **Speed II** |
 | `continental_boots` | Continental Boots | Leather Boots | 4500 | **Regeneration II** |
 
+## Texture / Resource Pack
+Included in `resourcepack/` and packaged as `Lanrad-Earth-SMP-ResourcePack.zip` on the Releases page (`pack_format` `104` for Minecraft **`26.4.1`**).
+- Gives **Death Scythe** a custom `128×128` crimson & obsidian scythe texture and oversized handheld display model (using `minecraft:custom_model_data`, falling back cleanly to a vanilla Netherite Sword if a player declines the pack).
+- Automatically prompted when joining the server.
+
 ## Building
 Requires **JDK 25**.
 ```bash
 ./gradlew build
 ```
-The compiled JAR is generated in `build/libs/continental-weapons-1.0.0.jar`.
+The compiled JAR is generated in `build/libs/continental-weapons-1.1.0.jar`.
