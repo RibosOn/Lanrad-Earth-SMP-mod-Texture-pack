@@ -75,9 +75,9 @@ public final class ContinentalCombat {
 					prev = GameType.SURVIVAL;
 				}
 				ContinentalState.setCooldown(player.getUUID(), "desert_phase", now, DESERT_SPEAR_COOLDOWN);
-				ContinentalState.PHASING.put(player.getUUID(), new ContinentalState.PhaseState(100, prev));
+				ContinentalState.PHASING.put(player.getUUID(), new ContinentalState.PhaseState(60, prev));
 				player.setGameMode(GameType.SPECTATOR);
-				player.sendOverlayMessage(Component.literal("Phasing through walls (5s)").withStyle(ChatFormatting.YELLOW));
+				player.sendOverlayMessage(Component.literal("Phasing through walls (3s)").withStyle(ChatFormatting.YELLOW));
 				level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
 				return InteractionResult.SUCCESS;
 			}
@@ -164,7 +164,7 @@ public final class ContinentalCombat {
 						sp.sendOverlayMessage(Component.literal("You are bleeding! (1m)").withStyle(ChatFormatting.DARK_RED));
 					}
 				}
-				if (rng.nextDouble() < 0.10 && actualDamageDealt > 0.0f) {
+				if (rng.nextDouble() < 0.25 && actualDamageDealt > 0.0f) {
 					attacker.heal(actualDamageDealt);
 					level.sendParticles(ParticleTypes.HEART, attacker.getX(), attacker.getY() + 1.5, attacker.getZ(), 4, 0.3, 0.3, 0.3, 0.02);
 				}
@@ -205,6 +205,10 @@ public final class ContinentalCombat {
 					if (target instanceof ServerPlayer sp) {
 						sp.connection.send(new ClientboundSetEntityMotionPacket(sp));
 					}
+				}
+				if (rng.nextDouble() < 0.25 && actualDamageDealt > 0.0f) {
+					attacker.heal(actualDamageDealt * 0.5f);
+					level.sendParticles(ParticleTypes.HEART, attacker.getX(), attacker.getY() + 1.5, attacker.getZ(), 3, 0.3, 0.3, 0.3, 0.02);
 				}
 			}
 			case ContinentalItems.POSEIDONS_WRATH -> {

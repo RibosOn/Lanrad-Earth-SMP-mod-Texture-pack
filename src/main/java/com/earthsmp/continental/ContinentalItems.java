@@ -147,7 +147,7 @@ public final class ContinentalItems {
 			"Europe Weapon",
 			"Slow Speed (-35%) | +3 Range | +3 Damage",
 			"5% Bleeding (0.5❤ / 5s for 1m)",
-			"10% Lifesteal (100% of damage dealt)",
+			"25% Lifesteal (100% of damage dealt)",
 			"Passive (Hand): Strength I");
 		return stack;
 	}
@@ -178,7 +178,7 @@ public final class ContinentalItems {
 			"Mace Speed | +5 Full / +3 Uncharged Damage",
 			"5% Freezing (instant + 1m) | 5% Root (10s)",
 			"Special: +10% dmg per block above base jump",
-			"Passive (Hand): +125% speed on snow & ice");
+			"Passive (Hand): +125% speed on snow & ice | 2x fall dmg");
 		return stack;
 	}
 
@@ -191,8 +191,8 @@ public final class ContinentalItems {
 		tagItem(stack, DESERT_SPEAR, "Desert Spear", ChatFormatting.YELLOW, 5000,
 			"Africa Weapon",
 			"Fast Speed (+50%) | +1 Range | +2 Damage",
-			"5% Hunger III (1m) | 5% Fling 7 blocks up",
-			"Right-Click: Phase through walls 5s (15s CD)",
+			"5% Hunger III (1m) | 5% Fling 7 blocks up | 25% Lifesteal",
+			"Right-Click: Phase through walls 3s (15s CD)",
 			"Passive (Hand): +125% speed on sand & soul sand");
 		return stack;
 	}

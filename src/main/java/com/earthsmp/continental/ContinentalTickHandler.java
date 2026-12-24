@@ -32,6 +32,7 @@ public final class ContinentalTickHandler {
 	private static final Identifier WATER_BONUS_ID = ContinentalMod.id("passive_water_speed");
 	private static final Identifier JUMP_BONUS_ID = ContinentalMod.id("passive_jump");
 	private static final Identifier SAFE_FALL_ID = ContinentalMod.id("passive_safe_fall");
+	private static final Identifier FALL_DMG_ID = ContinentalMod.id("passive_fall_damage");
 
 	private ContinentalTickHandler() {}
 
@@ -97,6 +98,13 @@ public final class ContinentalTickHandler {
 		// Poseidon's Wrath swim speed (+150%)
 		double waterBonus = (ContinentalItems.isHeld(player, ContinentalItems.POSEIDONS_WRATH)) ? 1.50 : 0.0;
 		setTransientModifier(player, Attributes.WATER_MOVEMENT_EFFICIENCY, WATER_BONUS_ID, waterBonus, AttributeModifier.Operation.ADD_VALUE);
+
+		// Ice Hammer 2x fall damage while held in main hand or off hand
+		if (ContinentalItems.isHeld(player, ContinentalItems.ICE_HAMMER)) {
+			setTransientModifier(player, Attributes.FALL_DAMAGE_MULTIPLIER, FALL_DMG_ID, 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+		} else {
+			setTransientModifier(player, Attributes.FALL_DAMAGE_MULTIPLIER, FALL_DMG_ID, 0.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+		}
 
 		// Jungle Sword 5-block jump (base jump_strength 0.42 -> ~1.25 blocks; +0.42 = 0.84 -> ~5 blocks) + safe fall buffer
 		if (ContinentalItems.isHeld(player, ContinentalItems.JUNGLE_SWORD)) {
