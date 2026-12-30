@@ -30,10 +30,11 @@ All pieces grant **Netherite armor & toughness values** and **`+2` Knockback Res
 | `continental_cape` | Continental Cape | Netherite Chestplate | 5000 | **Resistance I** |
 | `continental_leggings` | Continental Leggings | Netherite Leggings | 5000 | **Speed II** |
 | `continental_boots` | Continental Boots | Leather Boots | 4500 | **Regeneration II** |
+| `continental_wings` | Continental Wings | Elytra | 2500 | **Infinite Flight** (hold Sneak while gliding for rocketless boost; no fireworks needed) |
 
 ## Texture / Resource Pack
 Included in `resourcepack/` and packaged as `Lanrad-Earth-SMP-ResourcePack.zip` on the Releases page (`pack_format` `104` for Minecraft **`26.4.1`**).
-- Gives **Death Scythe** a custom `128×128` crimson & obsidian scythe texture and oversized handheld display model (using `minecraft:custom_model_data`, falling back cleanly to a vanilla Netherite Sword if a player declines the pack).
+- Gives the Continental Weapons custom textures & models and **Continental Wings** custom item, broken-item, and worn-wing textures (item & broken icon textures copied from MIT-licensed [Feathery-Elytra-Wing-lytra-](https://github.com/Starzoomin/Feathery-Elytra-Wing-lytra-) `void_wings.png`, worn wing texture matched to the same palette).
 - Automatically prompted when joining the server.
 
 ## Building

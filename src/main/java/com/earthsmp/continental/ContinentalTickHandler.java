@@ -3,10 +3,12 @@ package com.earthsmp.continental;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -33,6 +35,10 @@ public final class ContinentalTickHandler {
 	private static final Identifier JUMP_BONUS_ID = ContinentalMod.id("passive_jump");
 	private static final Identifier SAFE_FALL_ID = ContinentalMod.id("passive_safe_fall");
 	private static final Identifier FALL_DMG_ID = ContinentalMod.id("passive_fall_damage");
+	private static final Identifier HP_CROWN_ID = ContinentalMod.id("armor_hp_crown");
+	private static final Identifier HP_CAPE_ID = ContinentalMod.id("armor_hp_cape");
+	private static final Identifier HP_LEGS_ID = ContinentalMod.id("armor_hp_leggings");
+	private static final Identifier HP_BOOTS_ID = ContinentalMod.id("armor_hp_boots");
 
 	private ContinentalTickHandler() {}
 
@@ -59,15 +65,33 @@ public final class ContinentalTickHandler {
 		}
 		if (ContinentalItems.isArmorEquipped(player, EquipmentSlot.HEAD, ContinentalItems.CONTINENTAL_CROWN)) {
 			refreshEffect(player, MobEffects.FIRE_RESISTANCE, 0);
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_CROWN_ID, 6.0, AttributeModifier.Operation.ADD_VALUE);
+		} else {
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_CROWN_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
 		}
 		if (ContinentalItems.isArmorEquipped(player, EquipmentSlot.CHEST, ContinentalItems.CONTINENTAL_CAPE)) {
 			refreshEffect(player, MobEffects.RESISTANCE, 0);
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_CAPE_ID, 6.0, AttributeModifier.Operation.ADD_VALUE);
+		} else {
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_CAPE_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
+		}
+		if (ContinentalItems.isArmorEquipped(player, EquipmentSlot.CHEST, ContinentalItems.CONTINENTAL_WINGS)) {
+			tickContinentalWings(player);
 		}
 		if (ContinentalItems.isArmorEquipped(player, EquipmentSlot.LEGS, ContinentalItems.CONTINENTAL_LEGGINGS)) {
 			refreshEffect(player, MobEffects.SPEED, 1);
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_LEGS_ID, 6.0, AttributeModifier.Operation.ADD_VALUE);
+		} else {
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_LEGS_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
 		}
 		if (ContinentalItems.isArmorEquipped(player, EquipmentSlot.FEET, ContinentalItems.CONTINENTAL_BOOTS)) {
 			refreshEffect(player, MobEffects.REGENERATION, 1);
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_BOOTS_ID, 6.0, AttributeModifier.Operation.ADD_VALUE);
+		} else {
+			setTransientModifier(player, Attributes.MAX_HEALTH, HP_BOOTS_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
+		}
+		if (player.getHealth() > player.getMaxHealth()) {
+			player.setHealth(player.getMaxHealth());
 		}
 
 		// Dynamic speed multipliers (pick highest applicable bonus)
@@ -113,6 +137,34 @@ public final class ContinentalTickHandler {
 		} else {
 			setTransientModifier(player, Attributes.JUMP_STRENGTH, JUMP_BONUS_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
 			setTransientModifier(player, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID, 0.0, AttributeModifier.Operation.ADD_VALUE);
+		}
+	}
+
+	private static void tickContinentalWings(ServerPlayer player) {
+		if (!player.isFallFlying() || !player.isShiftKeyDown()) {
+			return;
+		}
+		ServerLevel level = (ServerLevel) player.level();
+		long gameTime = level.getGameTime();
+		if (gameTime % 2 == 0) {
+			Vec3 look = player.getLookAngle();
+			Vec3 cur = player.getDeltaMovement();
+			double targetSpeed = 1.6;
+			Vec3 next = cur.add(
+				look.x * 0.12 + (look.x * targetSpeed - cur.x) * 0.5,
+				look.y * 0.12 + (look.y * targetSpeed - cur.y) * 0.5,
+				look.z * 0.12 + (look.z * targetSpeed - cur.z) * 0.5
+			);
+			double maxSpeed = 1.85;
+			if (next.lengthSqr() > maxSpeed * maxSpeed) {
+				next = next.normalize().scale(maxSpeed);
+			}
+			player.setDeltaMovement(next);
+			player.connection.send(new ClientboundSetEntityMotionPacket(player));
+			level.sendParticles(ParticleTypes.CLOUD, player.getX() - look.x * 0.5, player.getY() + 0.5, player.getZ() - look.z * 0.5, 2, 0.15, 0.15, 0.15, 0.01);
+		}
+		if (gameTime % 12 == 0) {
+			player.playSound(SoundEvents.PHANTOM_FLAP, 0.25f, 1.35f);
 		}
 	}
 

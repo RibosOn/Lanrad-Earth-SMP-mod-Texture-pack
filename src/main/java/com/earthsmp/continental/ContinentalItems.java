@@ -8,7 +8,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,6 +26,8 @@ import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +47,7 @@ public final class ContinentalItems {
 	public static final String CONTINENTAL_CAPE = "continental_cape";
 	public static final String CONTINENTAL_LEGGINGS = "continental_leggings";
 	public static final String CONTINENTAL_BOOTS = "continental_boots";
+	public static final String CONTINENTAL_WINGS = "continental_wings";
 
 	public static final List<String> ALL_IDS = List.of(
 		DEATH_SCYTHE,
@@ -55,7 +60,8 @@ public final class ContinentalItems {
 		CONTINENTAL_CROWN,
 		CONTINENTAL_CAPE,
 		CONTINENTAL_LEGGINGS,
-		CONTINENTAL_BOOTS
+		CONTINENTAL_BOOTS,
+		CONTINENTAL_WINGS
 	);
 
 	// Base diamond sword speed is 1.6 attacks/sec (player base = 4.0, so modifier = speed - 4.0).
@@ -111,6 +117,7 @@ public final class ContinentalItems {
 			case CONTINENTAL_BOOTS -> makeArmor(Items.LEATHER_BOOTS, CONTINENTAL_BOOTS, "Continental Boots",
 				ChatFormatting.LIGHT_PURPLE, 4500, EquipmentSlotGroup.FEET, 3.0,
 				"Regeneration II (while worn)", "Netherite Armor | +2 Knockback Resistance");
+			case CONTINENTAL_WINGS -> makeContinentalWings();
 			default -> ItemStack.EMPTY;
 		};
 	}
@@ -240,6 +247,20 @@ public final class ContinentalItems {
 		return stack;
 	}
 
+	private static ItemStack makeContinentalWings() {
+		ItemStack stack = new ItemStack(Items.ELYTRA);
+		stack.set(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST)
+			.setEquipSound(SoundEvents.ARMOR_EQUIP_ELYTRA)
+			.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, ContinentalMod.id(CONTINENTAL_WINGS)))
+			.setDamageOnHurt(false)
+			.build());
+		tagItem(stack, CONTINENTAL_WINGS, "Continental Wings", ChatFormatting.LIGHT_PURPLE, 2500,
+			"2500 Durability",
+			"Infinite Flight: Hold Sneak while gliding to boost",
+			"No fireworks needed");
+		return stack;
+	}
+
 	private static ItemStack makeArmor(Item baseItem, String id, String name, ChatFormatting color, int durability,
 									   EquipmentSlotGroup slot, double armorValue, String effectLine, String statLine) {
 		ItemStack stack = new ItemStack(baseItem);
@@ -249,7 +270,7 @@ public final class ContinentalItems {
 			.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(KB_MOD_ID, 2.0, AttributeModifier.Operation.ADD_VALUE), slot)
 			.build();
 		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, mods);
-		tagItem(stack, id, name, color, durability, "Secret Continental Armor", statLine, effectLine);
+		tagItem(stack, id, name, color, durability, "Secret Continental Armor", statLine, "+3 Hearts (stacks per piece)", effectLine);
 		return stack;
 	}
 }

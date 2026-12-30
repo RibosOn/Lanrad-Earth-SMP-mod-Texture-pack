@@ -3,7 +3,7 @@
 	"id": "continental-weapons",
 	"version": "${version}",
 	"name": "Continental Weapons & Armor",
-	"description": "Server-side mod adding 7 continental weapons and 4 secret Continental armor pieces.",
+	"description": "Server-side mod adding 7 continental weapons, 4 secret Continental armor pieces, and Continental Wings.",
 	"authors": [
 		"Earth SMP"
 	],
